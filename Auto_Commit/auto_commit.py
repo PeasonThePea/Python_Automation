@@ -67,4 +67,3 @@ if option == "push":
 
 if option == "first_push":
     subprocess.run(["git", "push", "--set-upstream", "origin", "main" ], cwd=file_path)
-
