@@ -4,10 +4,11 @@ import subprocess
 import sys
 
 while True:
-    option = input("Enter what you want to do (1 for push/ 2 for add, auto commit & push/ 3 for add and commit chosed command/ 4 for exit): ")
-    if option == "4":
+    option = input("1. for push\n2. for add, auto commit & push\n3. for add and commit chosed command\n"
+        "4. add changes to previous commit\n5. for exit\nEnter Your Choice: ")
+    if option == "5":
         sys.exit()
-    if option != "1" and option != "2" and option != "3":
+    if option != "1" and option != "2" and option != "3" and option != "4":
         print("Invalid option selected.")
         continue
     else: break
@@ -16,13 +17,10 @@ while True:
 file_path = input("Enter the file path: ")
 
 if option == "1":
-    subprocess.run(["git", "push", "--set-upstream", "origin", "main"], cwd=file_path)
-elif option == "2":
-    #print("cd" + " \""+ file_path + "\"")
-    subprocess.run(["powershell.exe", "ls"], cwd=file_path)
-    subprocess.run(["git", "status"], cwd=file_path)
+    subprocess.run(["git", "push"], cwd=file_path)
 
-    #get the current date and time
+elif option == "2":
+    # get the current date and time
     current_time = datetime.datetime.now().astimezone(tzlocal.get_localzone())
     timezone = current_time.strftime("%Z" + "%z") [:-2]
     time_commit = current_time.strftime("%m-%d-%Y" " at "+"%H:%M:%S") + " (" + timezone + ")"
@@ -34,9 +32,20 @@ elif option == "2":
     pushdecision = input("Do you want to push the changes? (y/n): ")
     if pushdecision.lower() == "y": 
         subprocess.run(["git", "push", "--set-upstream", "origin", "main" ], cwd=file_path)
+
 elif option == "3":
     subprocess.run(["git", "add", "."], cwd=file_path)
     commit_message = input("Enter a commit message: ")
     subprocess.run(["git", "commit", "-m", commit_message], cwd=file_path)
+
+elif option == "4":
+    subprocess.run(["git", "add", "."])
+    confirm_new_commit_message = input("Do you want new commit message (y or n): ")
+    if confirm_new_commit_message.lower() == "y":
+        new_commit_message = input("Enter a new commit message: ")
+        subprocess.run(["git", "commit", "--amend", "-m", new_commit_message], cwd=file_path)
+    else:
+        subprocess.run(["git", "commit", "--amend", "--no-edit"], cwd=file_path)
+
 else:
     print("How did we get here?") 
