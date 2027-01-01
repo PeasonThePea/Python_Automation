@@ -8,7 +8,7 @@ while True:
         "3. add changes to previous commit\npush for push\nfirst_push for the first time pushing\nexit for exit\nEnter Your Choice: ")
     if option == "exit":
         sys.exit()
-    if option != "0" and option != "1" and option != "2" and option != "3" and option != "4" and option != "first_push":
+    if option!= "push" and option != "0" and option != "1" and option != "2" and option != "3" and option != "4" and option != "first_push":
         print("Invalid option selected.")
         continue
     else: break
@@ -66,7 +66,7 @@ elif option == "3":
        option == "push" 
 
 else:
-    print("How did we get here?") 
+    print("Proceed to Pushing") 
 
 if option == "push":
     subprocess.run(["git", "push"], cwd=file_path)
