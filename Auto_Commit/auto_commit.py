@@ -39,19 +39,11 @@ if option == "1":
     #add and commit changes
     subprocess.run(["git", "add", "."], cwd=file_path)
     subprocess.run(["git", "commit", "-m", time_commit], cwd=file_path)
-    pushdecision = input("Do you want to push the changes? (y/n): ")
-    if pushdecision.lower() == "y": 
-        subprocess.run(["git", "push"], cwd=file_path)
-
 
 elif option == "2":
     subprocess.run(["git", "add", "."], cwd=file_path)
     commit_message = input("Enter a commit message: ")
     subprocess.run(["git", "commit", "-m", commit_message], cwd=file_path)
-    push_option = input("Do you want to push the changes? (y/n): ")
-    if push_option.lower() == "y":
-       option == "push" 
-
 
 elif option == "3":
     subprocess.run(["git", "add", "."])
@@ -61,12 +53,14 @@ elif option == "3":
         subprocess.run(["git", "commit", "--amend", "-m", new_commit_message], cwd=file_path)
     else:
         subprocess.run(["git", "commit", "--amend", "--no-edit"], cwd=file_path)
-    push_option = input("Do you want to push the changes? (y/n): ")
-    if push_option.lower() == "y":
-       option == "push" 
 
 else:
     print("Proceed to Pushing") 
+
+if option != "push" and option != "first_push":
+    push_option = input("Do you want to push the changes? (y/n): ")
+    if push_option.lower() == "y":
+        option == "push" 
 
 if option == "push":
     subprocess.run(["git", "push"], cwd=file_path)
