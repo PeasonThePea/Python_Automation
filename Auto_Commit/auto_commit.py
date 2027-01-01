@@ -60,7 +60,7 @@ else:
 if option != "push" and option != "first_push":
     push_option = input("Do you want to push the changes? (y/n): ")
     if push_option.lower() == "y":
-        option == "push" 
+        option = "push" 
 
 if option == "push":
     subprocess.run(["git", "push"], cwd=file_path)
